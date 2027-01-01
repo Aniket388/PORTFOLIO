@@ -69,7 +69,7 @@ export function StudyConnectSpreads({
             </div>
             <div>
               <p className="font-display text-[32px] font-extrabold leading-none tabular-nums text-[#17202A]">
-                89%
+                90%
               </p>
               <p className="mt-0.5 font-mono text-[8.5px] text-[#5B6674]">CLASS XII</p>
             </div>

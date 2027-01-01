@@ -255,7 +255,7 @@ export const EDUCATION: EducationItem[] = [
   },
   {
     degree: 'Class XII',
-    score: '89%',
+    score: '90%',
     period: '2021',
     institution: 'Tirthankar Mahaveer Vidya Mandir',
     location: 'Pawapuri, Bihar',
@@ -425,7 +425,7 @@ export const SCENES: SceneDefinition[] = [
     kicker: 'Academic Journey & Certifications',
     title: 'Education & Credentials',
     subtitle:
-      'Noida Institute of Engineering and Technology (B.Tech CSE, 2023–2027, CGPA 7.6) · Tirthankar Mahaveer Vidya Mandir (Class XII 89%, Class X 90%).',
+      'Noida Institute of Engineering and Technology (B.Tech CSE, 2023–2027, CGPA 7.6) · Tirthankar Mahaveer Vidya Mandir (Class XII 90%, Class X 90%).',
     highlights: [
       'Deep Learning for Developers — Infosys Springboard',
       'Introduction to Modern AI — Cisco Networking Academy',
