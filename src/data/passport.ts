@@ -66,14 +66,13 @@ export interface CertificateEntry {
   title: string;
   issuer: string;
   year: string;
-  note: string;
 }
 
 export const PORTRAIT_IMAGE_URL = 'assets/portrait.jpg';
 export const BOOKS_IMAGE_URL = 'assets/bookshelf.jpg';
 export const BACKGROUND_AUDIO_URL = 'assets/soundtrack.mp3';
 export const RESUME_PDF_URL = 'assets/Aniket-Jain-Resume.pdf';
-export const GITHUB_BIO = 'just another tech geek';
+export const GITHUB_BIO = 'If I do it twice, I automate it.';
 export const GITHUB_REPO_COUNT = 14;
 export const HCLTECH_REPO_URL =
   'https://github.com/Aniket388/Hospitality-Travel-Dynamic-Hotel-Revenue-Management';
@@ -141,7 +140,7 @@ export const PASSPORT_SPREADS: PassportSpreadMeta[] = [
 ];
 
 export const PASSPORT_STAMPS = [
-  { id: 'codsoft', top: 'CODSOFT', center: '2024', bottom: 'PYTHON', page: 6, tone: '#4A68C8', rotate: -10 },
+  { id: 'brandpixlr', top: 'BRANDPIXLR', center: 'AI/ML', bottom: 'NOW', page: 8, tone: '#4A68C8', rotate: -10 },
   { id: 'hcl', top: 'HCL', center: '2026', bottom: '0.68 R²', page: 7, tone: '#587BE8', rotate: 8 },
   { id: 'astro', top: 'ASTRO', center: '100MB', bottom: 'OFFLINE', page: 9, tone: '#3C64D8', rotate: -6 },
   { id: 'truth', top: 'TRUTH', center: 'FACT', bottom: 'CHECK', page: 9, tone: '#5A7DE6', rotate: 10 },
@@ -149,8 +148,28 @@ export const PASSPORT_STAMPS = [
   { id: 'lens', top: 'FILM', center: '6', bottom: 'PASSIONS', page: 15, tone: '#C86D52', rotate: 7 },
 ];
 
-/** Strictly limited to the 3 selected projects for "More from Aniket Created" */
+/** Smaller projects linked from the same page */
+export const MORE_LINKS = [
+  { label: 'Pomodoro timer', href: 'https://github.com/Aniket388/My-pomodoro' },
+  { label: 'Veritas (image check experiment)', href: 'https://github.com/Aniket388/Veritas' },
+];
+
+/** The 4 projects shown under "More from Aniket Created" */
 export const GITHUB_REPOS: GitHubProjectItem[] = [
+  {
+    repo: 'keyclack-windows',
+    title: 'KeyClack',
+    tagline: 'Mechanical keyboard sounds for any Windows laptop',
+    language: 'C#',
+    stars: 0,
+    description:
+      'A 0.4 MB Windows app that plays mechanical switch sounds as you type, slightly different for every key. It has no networking code and never saves what you type.',
+    highlights: ['5 switch types', 'Free and open source', 'Built with AI assistance'],
+    githubUrl: 'https://github.com/Aniket388/keyclack-windows',
+    liveUrl: 'https://github.com/Aniket388/keyclack-windows/releases/latest',
+    liveLabel: 'Download',
+    updated: '2027-01',
+  },
   {
     repo: 'campus-circle',
     title: 'Campus Circle',
@@ -251,18 +270,14 @@ export const PASSIONS: PassionItem[] = [
 ];
 
 export const CERTIFICATE_LIST: CertificateEntry[] = [
-  {
-    title: 'Deep Learning for Developers',
-    issuer: 'Infosys Springboard',
-    year: 'Completed',
-    note: 'Core neural network architectures, training fundamentals, and applied deep learning.',
-  },
-  {
-    title: 'Introduction to Modern AI',
-    issuer: 'Cisco Networking Academy',
-    year: 'Completed',
-    note: 'Foundational modern AI workflows, prompting, and practical deployment patterns.',
-  },
+  { title: 'Deep Learning for Developers', issuer: 'Infosys Springboard', year: 'Oct 2026' },
+  { title: 'Spring Boot and Angular-React Stack', issuer: 'Infosys Springboard', year: 'Oct 2026' },
+  { title: 'Introduction to Modern AI', issuer: 'Cisco Networking Academy', year: 'Oct 2026' },
+  { title: 'Mobile App Development using Flutter', issuer: 'Infosys Springboard', year: 'Apr 2026' },
+  { title: 'Java Programming Fundamentals', issuer: 'Infosys Springboard', year: 'Apr 2026' },
+  { title: 'Introduction to Cybersecurity', issuer: 'Cisco Networking Academy', year: 'Feb 2026' },
+  { title: 'ReactJS', issuer: 'Infosys Springboard', year: 'Nov 2025' },
+  { title: 'Network Technician Career Path', issuer: 'Cisco Networking Academy', year: 'Nov 2025' },
 ];
 
 export const TOTAL_SPREADS = PASSPORT_SPREADS.length;

@@ -68,12 +68,12 @@ test('resume datasets include HCLTech metrics, all projects, skills, education, 
     'FlowShare',
   ]);
 
-  assert.equal(SKILL_GROUPS.length, 4);
+  assert.equal(SKILL_GROUPS.length, 5);
   assert.ok(SKILL_GROUPS.flatMap((g) => g.items).includes('PyTorch'));
   assert.ok(SKILL_GROUPS.flatMap((g) => g.items).includes('PostgreSQL'));
   assert.ok(SKILL_GROUPS.flatMap((g) => g.items).includes('AWS (EC2)'));
 
   assert.equal(EDUCATION.length, 3);
   assert.ok(EDUCATION[0].score.includes('7.6'));
-  assert.equal(CERTIFICATIONS.length, 2);
+  assert.equal(CERTIFICATIONS.length, 8);
 });

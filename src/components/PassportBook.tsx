@@ -152,7 +152,7 @@ export function PassportBook({
         <div className="relative z-10 flex w-full flex-col items-center">
           <div className="flex w-full items-center justify-between text-[9px] font-semibold tracking-[0.14em] text-white/80">
             <span>PORTFOLIO</span>
-            <span className="font-mono tabular-nums">2026</span>
+            <span className="font-mono tabular-nums">2027</span>
           </div>
           <h1 className="mt-3 text-center font-display text-[42px] font-extrabold leading-[0.92] tracking-[0.04em] text-white drop-shadow-[0_1px_2px_rgba(30,52,140,0.35)] sm:text-[48px]">
             ANIKET
@@ -167,7 +167,7 @@ export function PassportBook({
 
         <div className="relative z-10 flex flex-col items-center gap-1 text-center">
           <span className="text-[10px] font-bold tracking-[0.18em] text-white/95">
-            AI/ML · FULL-STACK · CREATOR
+            FULL-STACK · AI/ML · CREATOR
           </span>
           <span className="text-[9px] font-medium tracking-[0.12em] text-white/75">
             TAP TO OPEN →
@@ -213,7 +213,7 @@ export function PassportBook({
               tabIndex={interactive ? 0 : -1}
               className="text-[9px] font-semibold tracking-[0.16em] text-white/85 hover:text-white"
             >
-              ANIKET JAIN · PORTFOLIO 2026
+              ANIKET JAIN · PORTFOLIO 2027
             </button>
           </div>
 
@@ -227,7 +227,7 @@ export function PassportBook({
               <span className="text-right font-mono text-[11px] leading-tight text-[#5B6674]">
                 Aniket Jain
                 <br />
-                2026
+                2027
               </span>
             </div>
 
@@ -457,7 +457,7 @@ export function PassportBook({
               </div>
               <CoverMonogramGlyph className="h-36 w-42" subtle />
               <p className="text-[9px] font-semibold tracking-[0.16em] text-white/80">
-                ANIKET JAIN · PORTFOLIO 2026
+                ANIKET JAIN · PORTFOLIO 2027
               </p>
             </button>
 
@@ -471,7 +471,7 @@ export function PassportBook({
                 <span className="text-right font-mono text-[11px] leading-tight text-[#5B6674]">
                   Aniket Jain
                   <br />
-                  2026
+                  2027
                 </span>
               </div>
 

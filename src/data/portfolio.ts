@@ -10,7 +10,7 @@ export type SceneKind =
   | 'education'
   | 'connect';
 
-export type SkillCategoryKey = 'all' | 'languages' | 'aiml' | 'cloud' | 'tools';
+export type SkillCategoryKey = 'all' | 'languages' | 'web' | 'aiml' | 'cloud' | 'tools';
 
 export interface SceneMetric {
   label: string;
@@ -80,7 +80,7 @@ export interface CertificationItem {
 export const PROFILE = {
   name: 'Aniket Jain',
   wordmark: 'ANIKET',
-  role: 'Software Developer & AI/ML Engineer',
+  role: 'Full-Stack Developer & AI/ML Engineer Intern',
   location: 'Greater Noida, Uttar Pradesh',
   email: 'jainaniket388@gmail.com',
   phone: '+916299106814',
@@ -160,7 +160,7 @@ export const PROJECTS: ProjectItem[] = [
     liveLabel: 'Register',
     bullets: [
       'Built a bot to scrape the NIET ERP portal and fetch real-time, subject-wise attendance data daily via Selenium.',
-      'Implemented logic to track overall percentages, display the exact classes needed to maintain the 75% attendance threshold and send it via Gmail to your personal email daily in the morning.',
+      'Implemented logic to track overall percentages, display the exact classes needed to maintain the 75% attendance threshold and email it to 300+ students every morning.',
     ],
     metrics: [
       { label: 'Threshold', value: '75%', detail: 'Exact class calculator' },
@@ -192,7 +192,13 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     key: 'languages',
     label: 'Languages',
-    items: ['Java', 'Python', 'HTML', 'CSS', 'JavaScript', 'SQL'],
+    items: ['Java', 'Python', 'JavaScript', 'TypeScript', 'SQL', 'HTML', 'CSS'],
+    orbitIndex: 0,
+  },
+  {
+    key: 'web',
+    label: 'Web & APIs',
+    items: ['React', 'Tailwind CSS', 'FastAPI', 'Express', 'WebSockets', 'REST APIs', 'Streamlit'],
     orbitIndex: 0,
   },
   {
@@ -217,7 +223,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     key: 'cloud',
     label: 'Databases & Cloud',
-    items: ['PostgreSQL', 'DBMS', 'AWS (EC2)', 'Cloud Deployment', 'Linux'],
+    items: ['PostgreSQL', 'Supabase', 'DBMS', 'AWS (EC2)', 'Cloud Deployment', 'Linux'],
     orbitIndex: 2,
   },
   {
@@ -262,14 +268,14 @@ export const EDUCATION: EducationItem[] = [
 ];
 
 export const CERTIFICATIONS: CertificationItem[] = [
-  {
-    title: 'Deep Learning for Developers',
-    issuer: 'Infosys Springboard',
-  },
-  {
-    title: 'Introduction to Modern AI',
-    issuer: 'Cisco Networking Academy',
-  },
+  { title: 'Deep Learning for Developers', issuer: 'Infosys Springboard' },
+  { title: 'Spring Boot and Angular-React Stack', issuer: 'Infosys Springboard' },
+  { title: 'Introduction to Modern AI', issuer: 'Cisco Networking Academy' },
+  { title: 'Mobile App Development using Flutter', issuer: 'Infosys Springboard' },
+  { title: 'Java Programming Fundamentals', issuer: 'Infosys Springboard' },
+  { title: 'Introduction to Cybersecurity', issuer: 'Cisco Networking Academy' },
+  { title: 'ReactJS', issuer: 'Infosys Springboard' },
+  { title: 'Network Technician Career Path', issuer: 'Cisco Networking Academy' },
 ];
 
 export const SCENES: SceneDefinition[] = [

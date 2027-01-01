@@ -46,7 +46,7 @@ export function CoverBioSpreads({ page, onGoToPage }: SpreadCommonProps) {
 
           <div className="flex items-center justify-between border-t border-black/10 pt-3 font-mono text-[9px] text-[#5B6674]">
             <span>GREATER NOIDA · IN</span>
-            <span>EDITION 2026</span>
+            <span>EDITION 2027</span>
           </div>
         </div>
 
@@ -192,7 +192,7 @@ export function CoverBioSpreads({ page, onGoToPage }: SpreadCommonProps) {
             <dl className="space-y-2 text-[11px]">
               <div>
                 <dt className="font-mono text-[8.5px] tracking-[0.1em] text-[#7A8699]">ROLE</dt>
-                <dd className="font-semibold text-[#17202A]">Software Dev &amp; AI/ML</dd>
+                <dd className="font-semibold text-[#17202A]">Full-Stack &amp; AI/ML</dd>
               </div>
               <div>
                 <dt className="font-mono text-[8.5px] tracking-[0.1em] text-[#7A8699]">LOCATION</dt>
@@ -222,7 +222,7 @@ export function CoverBioSpreads({ page, onGoToPage }: SpreadCommonProps) {
               JAIN
             </p>
             <p className="mt-2 font-mono text-[8px] tracking-[0.16em] text-[#7A8699]">
-              P&lt;INDJAIN&lt;&lt;ANIKET&lt;&lt;CSE&lt;AI&lt;ML&lt;FULLSTACK&lt;2026
+              P&lt;INDJAIN&lt;&lt;ANIKET&lt;&lt;CSE&lt;AI&lt;ML&lt;FULLSTACK&lt;2027
             </p>
           </div>
         </div>
@@ -239,7 +239,7 @@ export function CoverBioSpreads({ page, onGoToPage }: SpreadCommonProps) {
               STAMPED.
             </h2>
             <p className="mt-2.5 text-[12px] leading-[1.6] text-[#4A5568]">
-              B.Tech CSE student at NIET Greater Noida building full-stack production software,
+              Final-year B.Tech CSE student at NIET Greater Noida building full-stack production software,
               compact language models and search-backed AI tools.
             </p>
           </div>
@@ -329,8 +329,8 @@ export function CoverBioSpreads({ page, onGoToPage }: SpreadCommonProps) {
                 <h3 className="text-[13px] font-bold text-[#17202A]">Practical AI / ML</h3>
               </div>
               <p className="mt-1 text-[11.5px] leading-[1.55] text-[#4A5568]">
-                Focused on efficiency and verification: compressing models under 100MB, deterministic
-                image physics forensics, and real-time latency benchmarks.
+                Focused on efficiency and verification: fitting a language model under 100 MB,
+                checking claims against live web search, and measuring how fast AI models respond.
               </p>
             </div>
 
@@ -370,7 +370,7 @@ export function CoverBioSpreads({ page, onGoToPage }: SpreadCommonProps) {
             { num: '119K+', label: 'Transaction logs' },
             { num: '300+', label: 'FlowShare users/mo' },
             { num: String(GITHUB_REPO_COUNT), label: 'Public GitHub repos' },
-            { num: '<100MB', label: 'Astro100MB weights' },
+            { num: '<100MB', label: 'Astro100MB total size' },
             { num: '24', label: 'Pages in this book' },
           ].map((stat) => (
             <div key={stat.label} className="border-b border-black/10 pb-2">

@@ -51,10 +51,10 @@ test('Work section order is CodSoft -> HCLTech -> BrandPixlr', () => {
   assert.equal(BRANDPIXLR.role, 'AI/ML Engineer Intern');
 });
 
-test('More from Aniket Created is strictly 3 projects and every project has a GitHub repo link', () => {
+test('More from Aniket Created is 4 projects and every project has a GitHub repo link', () => {
   assert.deepEqual(
     GITHUB_REPOS.map((r) => r.title),
-    ['Campus Circle', 'Dino AI Latency Benchmark', 'Shayaar Bot']
+    ['KeyClack', 'Campus Circle', 'Dino AI Latency Benchmark', 'Shayaar Bot']
   );
   GITHUB_REPOS.forEach((r) => {
     assert.match(r.githubUrl, /^https:\/\/github\.com\/Aniket388\//);
@@ -86,6 +86,7 @@ test('real user photo, audio asset, all 6 passions, and certificate list are con
     PASSIONS.map((p) => p.title),
     ['Photographer', 'Videographer', 'Cinematographer', 'Book Reader', 'YouTuber', 'Tech Enthusiast']
   );
+  assert.equal(CERTIFICATE_LIST.length, 8);
   assert.ok(CERTIFICATE_LIST.some((c) => c.title === 'Deep Learning for Developers'));
   assert.ok(CERTIFICATE_LIST.some((c) => c.title === 'Introduction to Modern AI'));
 });
@@ -97,7 +98,7 @@ test('passport stamps target valid interior spreads', () => {
   });
 });
 
-test('languages include Java, Python, HTML, CSS, JavaScript, and SQL', () => {
+test('skill groups cover languages and web', () => {
   const all = filterSkillsByCategory('all');
   assert.equal(all.length, countAllSkills());
   const aiml = filterSkillsByCategory('aiml');
@@ -105,6 +106,7 @@ test('languages include Java, Python, HTML, CSS, JavaScript, and SQL', () => {
   const langs = filterSkillsByCategory('languages');
   assert.deepEqual(
     langs.map((l) => l.item),
-    ['Java', 'Python', 'HTML', 'CSS', 'JavaScript', 'SQL']
+    ['Java', 'Python', 'JavaScript', 'TypeScript', 'SQL', 'HTML', 'CSS']
   );
+  assert.ok(filterSkillsByCategory('web').some((s) => s.item === 'FastAPI'));
 });

@@ -133,7 +133,7 @@ export function StudyConnectSpreads({
           <div className="flex items-end justify-between">
             <span className="inline-flex items-center gap-1 font-mono text-[9.5px] text-[#5B6674]">
               <Sparkles className="h-3.5 w-3.5 text-[#C99112]" />
-              <span>Earned credentials</span>
+              <span>{CERTIFICATE_LIST.length} certificates earned</span>
             </span>
             <div
               className="gold-seal flex h-[76px] w-[76px] flex-col items-center justify-center rounded-full border border-[#FFF5C0] text-[#5E4004]"
@@ -152,7 +152,7 @@ export function StudyConnectSpreads({
           </div>
 
           <div className="my-3 space-y-4">
-            {CERTIFICATE_LIST.map((cert, idx) => (
+            {CERTIFICATE_LIST.slice(0, 3).map((cert, idx) => (
               <div key={cert.title} className="border-b border-black/10 pb-3.5 last:border-b-0">
                 <span className="font-mono text-[9px] font-semibold text-[#C99112]">
                   CERT 0{idx + 1} · {cert.year.toUpperCase()}
@@ -201,24 +201,19 @@ export function StudyConnectSpreads({
               Earned.
             </h2>
 
-            <div className="mt-4 space-y-3.5">
-              {CERTIFICATE_LIST.map((cert, i) => (
-                <div
-                  key={cert.title}
-                  className="rounded-lg border border-black/10 bg-white/80 p-3 shadow-xs"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[9px] font-semibold text-[#C99112]">
-                      <Award className="h-3.5 w-3.5" />
-                      <span>0{i + 1} · {cert.issuer.toUpperCase()}</span>
-                    </span>
-                    <span className="font-mono text-[8.5px] text-[#5B6674]">{cert.year}</span>
+            <ul className="mt-3 divide-y divide-black/10">
+              {CERTIFICATE_LIST.map((cert) => (
+                <li key={cert.title} className="flex items-start gap-2 py-[5px]">
+                  <Award className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C99112]" />
+                  <div className="min-w-0">
+                    <p className="text-[12px] font-bold leading-[1.3] text-[#17202A]">{cert.title}</p>
+                    <p className="font-mono text-[9px] text-[#5B6674]">
+                      {cert.issuer} · {cert.year}
+                    </p>
                   </div>
-                  <p className="mt-1 text-[13px] font-bold text-[#17202A]">{cert.title}</p>
-                  <p className="mt-0.5 text-[11px] leading-[1.45] text-[#4A5568]">{cert.note}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
           <p className="font-mono text-[9px] text-[#5B6674]">
@@ -292,7 +287,7 @@ export function StudyConnectSpreads({
           <div className="my-2 divide-y divide-black/10">
             {[
               { title: 'Software & Full-Stack Roles', detail: 'Java, Python, HTML, CSS, JavaScript, React, TypeScript, FastAPI, PostgreSQL, AWS, and WebSockets.' },
-              { title: 'AI / ML & Vision Engineering', detail: 'Quantized LLMs, RAG systems, scikit-learn models and fact-checking tools.' },
+              { title: 'AI / ML Engineering', detail: 'Quantized LLMs, RAG systems, scikit-learn models and fact-checking tools.' },
               { title: 'Creative & Content Collabs', detail: 'Photography, videography, cinematography, product launch reels, and YouTube storytelling.' },
             ].map((item) => (
               <div key={item.title} className="py-3 first:pt-1 last:pb-1">

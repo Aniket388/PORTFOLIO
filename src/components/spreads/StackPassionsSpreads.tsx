@@ -46,7 +46,7 @@ export function StackPassionsSpreads({
     return (
       <>
         <div className="relative flex flex-col justify-between bg-[#6F90F5] p-6 text-white sm:p-8">
-          <SectionBadge label="STACK · 01 / 03" sub="4 DISCIPLINES" light />
+          <SectionBadge label="STACK · 01 / 03" sub="5 DISCIPLINES" light />
 
           <div className="my-4">
             <p className="text-[11px] font-medium text-white/85">Core engineering stack</p>
@@ -64,6 +64,7 @@ export function StackPassionsSpreads({
               {[
                 { key: 'all' as const, label: 'All' },
                 { key: 'languages' as const, label: 'Lang' },
+                { key: 'web' as const, label: 'Web' },
                 { key: 'aiml' as const, label: 'AI/ML' },
                 { key: 'cloud' as const, label: 'Cloud' },
                 { key: 'tools' as const, label: 'Tools' },
@@ -109,14 +110,14 @@ export function StackPassionsSpreads({
               </span>
               <span className="text-[12px] font-medium text-[#5B6674]">
                 {skillCategory === 'all'
-                  ? 'skills across 4 groups.'
+                  ? 'skills across 5 groups.'
                   : `skills in ${SKILL_GROUPS.find((g) => g.key === skillCategory)?.label}.`}
               </span>
             </div>
 
             {/* Coding language keycap badges */}
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              {['JAVA', 'PY', 'HTML', 'CSS', 'JS', 'SQL'].map((code) => (
+              {['JAVA', 'PY', 'TS', 'JS', 'SQL', 'REACT'].map((code) => (
                 <span
                   key={code}
                   className="inline-flex h-7 items-center justify-center rounded border border-[#E6BE2E] bg-[#FDE68A] px-2 font-mono text-[10px] font-bold text-[#1F2937]"
@@ -136,7 +137,7 @@ export function StackPassionsSpreads({
 
           <div className="mt-3 flex items-center justify-between border-t border-black/10 pt-2.5">
             <span className="font-mono text-[9px] text-[#5B6674]">
-              Java · Python · HTML · CSS · JavaScript · SQL
+              React · FastAPI · PostgreSQL · PyTorch
             </span>
             <span className="font-mono text-[9px] font-semibold text-[#2F56C9]">READY</span>
           </div>
@@ -151,7 +152,7 @@ export function StackPassionsSpreads({
       {
         title: 'LLMs & Quantization',
         items: 'PyTorch · Transformers · Hugging Face · Fine-tuning · 4-bit GGUF · RAG',
-        used: 'Used in Astro100MB & Dino AI Latency Benchmark',
+        used: 'Used in Astro100MB',
       },
       {
         title: 'Classical ML & Analytics',
@@ -224,7 +225,7 @@ export function StackPassionsSpreads({
       { title: 'Frontend & Languages', stack: 'Java · Python · HTML · CSS · JavaScript · React 19 · TypeScript · Tailwind', apps: 'FlowShare, Campus Circle, Dino Benchmark' },
       { title: 'APIs & Backend', stack: 'FastAPI · Express · REST APIs · WebSockets', apps: 'FlowShare, Campus Circle' },
       { title: 'Data & Cloud', stack: 'PostgreSQL · Supabase (RLS) · SQL · DBMS · AWS (EC2) · Linux', apps: 'Campus Circle, Attendance Bot, FlowShare' },
-      { title: 'Automation & Core CS', stack: 'Git · GitHub Actions · CI/CD · Selenium · Fernet · DSA · OS · OOPs', apps: 'Daily ERP Matrix Bot, Shayaar Bot' },
+      { title: 'Automation & Core CS', stack: 'Git · GitHub Actions · CI/CD · Selenium · Fernet · DSA · OS · OOPs', apps: 'NIET Attendance Bot, Shayaar Bot' },
     ];
 
     return (
@@ -458,7 +459,7 @@ export function StackPassionsSpreads({
         </div>
 
         <p className="text-[11.5px] leading-[1.6] text-[#3B4C42]">
-          My GitHub bio sums it up cleanly: “{GITHUB_BIO}.” Reading deepens how I think, YouTube
+          My rule is simple: “{GITHUB_BIO}” Reading deepens how I think, YouTube
           sharpens how I explain, and tracking tech keeps me building what is next.
         </p>
 

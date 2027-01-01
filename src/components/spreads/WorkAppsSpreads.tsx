@@ -5,6 +5,7 @@ import {
   EXPERIENCE,
   GITHUB_REPOS,
   HCLTECH_REPO_URL,
+  MORE_LINKS,
   PROFILE,
   PROJECTS,
 } from '../../data/passport';
@@ -460,7 +461,7 @@ export function WorkAppsSpreads({
           </div>
 
           <div className="flex items-center justify-between border-t border-black/10 pt-2.5">
-            <span className="font-mono text-[9px] text-[#5B6674]">FastAPI · React · WebSockets</span>
+            <span className="font-mono text-[9px] text-[#5B6674]">FastAPI · React · PostgreSQL</span>
             <div className="flex items-center gap-3">
               <a
                 href={flow.repoUrl}
@@ -505,8 +506,8 @@ export function WorkAppsSpreads({
             </p>
             <div className="mt-3 grid grid-cols-3 gap-2 border-t border-black/10 pt-3">
               <div>
-                <p className="font-display text-[24px] font-extrabold leading-none text-[#17202A]">75%</p>
-                <p className="mt-0.5 font-mono text-[8px] text-[#5B6674]">THRESHOLD</p>
+                <p className="font-display text-[24px] font-extrabold leading-none text-[#17202A]">300+</p>
+                <p className="mt-0.5 font-mono text-[8px] text-[#5B6674]">STUDENTS</p>
               </div>
               <div>
                 <p className="font-display text-[24px] font-extrabold leading-none text-[#17202A]">7</p>
@@ -547,16 +548,50 @@ export function WorkAppsSpreads({
     );
   }
 
-  // PAGE 11 — APPS 03 / 03: STRICTLY 3 projects ("More from Aniket Created"):
-  // Campus Circle · Dino AI Latency Benchmark · Shayaar Bot (all with GitHub repo links!)
-  const campus = GITHUB_REPOS[0];
-  const dino = GITHUB_REPOS[1];
-  const shayaar = GITHUB_REPOS[2];
+  // PAGE 11 — APPS 03 / 03: 4 more projects, plus links to two smaller ones
+  const renderRepo = (repo: (typeof GITHUB_REPOS)[number]) => (
+    <article key={repo.repo} className="py-3.5 first:pt-1 last:pb-1">
+      <div className="flex items-baseline justify-between gap-2">
+        <h3 className="text-[13.5px] font-bold text-[#17202A]">{repo.title}</h3>
+        <div className="flex shrink-0 items-center gap-2.5">
+          {repo.liveUrl && (
+            <a
+              href={repo.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-0.5 font-mono text-[9.5px] font-semibold text-[#2F56C9] hover:underline"
+            >
+              <span>{repo.liveLabel ?? 'Live'}</span>
+              <ArrowUpRight className="h-3 w-3" />
+            </a>
+          )}
+          <a
+            href={repo.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-0.5 font-mono text-[9.5px] font-semibold text-[#17202A] hover:text-[#2F56C9]"
+          >
+            <span>Repo</span>
+            <ArrowUpRight className="h-3 w-3" />
+          </a>
+        </div>
+      </div>
+      <p className="mt-0.5 font-mono text-[9.5px] text-[#5B6674]">
+        {repo.language} · {repo.updated}
+      </p>
+      <p className="mt-1 text-[11.5px] leading-[1.5] text-[#4A5568]">
+        {repo.description}
+      </p>
+      <p className="mt-1 font-mono text-[9px] text-[#5B6674]">
+        {repo.highlights.join(' · ')}
+      </p>
+    </article>
+  );
 
   return (
     <>
       <div className="relative flex flex-col justify-between border-b border-black/10 p-6 sm:p-8 md:border-b-0 md:border-r">
-        <SectionBadge label="APPS · 03 / 03" sub="SELECTED 3" />
+        <SectionBadge label="APPS · 03 / 03" sub="MORE BUILDS" />
 
         <div className="my-2 space-y-3">
           <h2 className="font-display text-[36px] font-extrabold leading-[0.92] text-[#17202A]">
@@ -565,40 +600,9 @@ export function WorkAppsSpreads({
             Aniket Created.
           </h2>
 
-          <article className="border-t border-black/10 pt-3">
-            <div className="flex items-baseline justify-between gap-2">
-              <h3 className="text-[14px] font-bold text-[#17202A]">{campus.title}</h3>
-              <a
-                href={campus.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ml-auto mr-3 inline-flex shrink-0 items-center gap-0.5 font-mono text-[9.5px] font-semibold text-[#2F56C9] hover:underline"
-              >
-                <span>Live</span>
-                <ArrowUpRight className="h-3 w-3" />
-              </a>
-              <a
-                href={campus.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-0.5 font-mono text-[9.5px] font-semibold text-[#2F56C9] hover:underline"
-              >
-                <span>Repo</span>
-                <ArrowUpRight className="h-3 w-3" />
-              </a>
-            </div>
-            <p className="mt-0.5 font-mono text-[9.5px] text-[#5B6674]">
-              {campus.language} · {campus.updated}
-            </p>
-            <p className="mt-1.5 text-[11.5px] leading-[1.52] text-[#4A5568]">
-              {campus.description}
-            </p>
-            <ul className="mt-2 space-y-1 font-mono text-[9.5px] text-[#334155]">
-              {campus.highlights.map((h) => (
-                <li key={h}>· {h}</li>
-              ))}
-            </ul>
-          </article>
+          <div className="divide-y divide-black/10 border-t border-black/10 pt-2">
+            {GITHUB_REPOS.slice(0, 2).map(renderRepo)}
+          </div>
         </div>
 
         <button
@@ -617,45 +621,25 @@ export function WorkAppsSpreads({
         </div>
 
         <div className="my-2 divide-y divide-black/10">
-          {[dino, shayaar].map((repo) => (
-            <article key={repo.repo} className="py-3.5 first:pt-1 last:pb-1">
-              <div className="flex items-baseline justify-between gap-2">
-                <h3 className="text-[13.5px] font-bold text-[#17202A]">{repo.title}</h3>
-                <div className="flex shrink-0 items-center gap-2.5">
-                  {repo.liveUrl && (
-                    <a
-                      href={repo.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-0.5 font-mono text-[9.5px] font-semibold text-[#2F56C9] hover:underline"
-                    >
-                      <span>{repo.liveLabel ?? 'Live'}</span>
-                      <ArrowUpRight className="h-3 w-3" />
-                    </a>
-                  )}
-                  <a
-                    href={repo.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-0.5 font-mono text-[9.5px] font-semibold text-[#17202A] hover:text-[#2F56C9]"
-                  >
-                    <span>Repo</span>
-                    <ArrowUpRight className="h-3 w-3" />
-                  </a>
-                </div>
-              </div>
-              <p className="mt-0.5 font-mono text-[9.5px] text-[#5B6674]">
-                {repo.language} · {repo.updated}
-              </p>
-              <p className="mt-1 text-[11.5px] leading-[1.5] text-[#4A5568]">
-                {repo.description}
-              </p>
-              <p className="mt-1 font-mono text-[9px] text-[#5B6674]">
-                {repo.highlights.join(' · ')}
-              </p>
-            </article>
-          ))}
+          {GITHUB_REPOS.slice(2, 4).map(renderRepo)}
         </div>
+
+        <p className="mb-2 font-mono text-[9.5px] text-[#5B6674]">
+          Also:{' '}
+          {MORE_LINKS.map((l, i) => (
+            <span key={l.href}>
+              {i > 0 && ' · '}
+              <a
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#2F56C9] hover:underline"
+              >
+                {l.label}
+              </a>
+            </span>
+          ))}
+        </p>
 
         <a
           href={PROFILE.github}
