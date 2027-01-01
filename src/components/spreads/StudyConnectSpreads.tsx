@@ -44,7 +44,7 @@ export function StudyConnectSpreads({
     return (
       <>
         <div className="relative flex flex-col justify-between border-b border-black/10 p-6 sm:p-8 md:border-b-0 md:border-r">
-          <SectionBadge label="STUDY · 01 / 03" sub="2019 – PRESENT" />
+          <SectionBadge label="STUDY · 01 / 03" sub="2019 – 2027" />
 
           <div className="my-4">
             <h2 className="font-display text-[44px] font-extrabold leading-[0.92] text-[#17202A]">
@@ -369,6 +369,7 @@ export function StudyConnectSpreads({
           {[
             { label: 'GitHub (@Aniket388)', sub: `${GITHUB_REPO_COUNT} public repos`, href: PROFILE.github },
             { label: 'LinkedIn', sub: 'aniket-jain-202a9527b', href: PROFILE.linkedin },
+            { label: 'YouTube (Anitimetech)', sub: PROFILE.youtubeDisplay, href: PROFILE.youtube },
             { label: 'FlowShare', sub: 'flowshare.netlify.app', href: PROFILE.flowshareUrl },
             { label: 'TruthGuard Bot', sub: 't.me/TruthGuard0bot', href: PROFILE.truthguardUrl },
             { label: 'NIET Attendance Bot', sub: 'attendance-notify.vercel.app', href: 'https://attendance-notify.vercel.app' },
@@ -379,7 +380,7 @@ export function StudyConnectSpreads({
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between py-2.5 text-left"
+                className="group flex items-center justify-between py-2 text-left"
               >
                 <div>
                   <p className="text-[12.5px] font-bold text-[#17202A] group-hover:text-[#2F56C9]">

@@ -17,6 +17,7 @@ test('profile contains accurate resume contact and links', () => {
   assert.equal(PROFILE.name, 'Aniket Jain');
   assert.equal(PROFILE.email, 'jainaniket388@gmail.com');
   assert.equal(PROFILE.phone, '+916299106814');
+  assert.equal(PROFILE.youtube, 'https://www.youtube.com/@Anitimetech');
   assert.match(PROFILE.linkedin, /aniket-jain-202a9527b/);
   assert.match(PROFILE.github, /github\.com\/Aniket388/);
   assert.match(PROFILE.flowshareUrl, /flowshare\.netlify\.app/);

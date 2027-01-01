@@ -1,4 +1,4 @@
-import { BookOpen, Camera, Clapperboard, Cpu, Film, Sun, Youtube } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Camera, Clapperboard, Cpu, Film, Sun, Youtube } from 'lucide-react';
 import {
   BOOKS_IMAGE_URL,
   countAllSkills,
@@ -7,6 +7,7 @@ import {
   PASSIONS,
   SKILL_GROUPS,
 } from '../../data/passport';
+import { PROFILE } from '../../data/portfolio';
 import type { SkillCategoryKey } from '../../data/portfolio';
 import { PortraitPhoto } from '../PortraitPhoto';
 
@@ -482,6 +483,17 @@ export function StackPassionsSpreads({
                 <div className="flex items-center gap-2">
                   <Icon className="h-4 w-4 text-[#2B6E4C]" />
                   <h3 className="text-[14px] font-bold text-[#17202A]">{item.title}</h3>
+                  {item.id === 'youtuber' && (
+                    <a
+                      href={PROFILE.youtube}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-auto inline-flex items-center gap-0.5 font-mono text-[10px] font-semibold text-[#2F56C9] hover:underline"
+                    >
+                      <span>@Anitimetech</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  )}
                 </div>
                 <p className="mt-1 text-[11.5px] leading-[1.52] text-[#4A5568]">{item.summary}</p>
                 <p className="mt-1 font-mono text-[9px] text-[#2B6E4C]">

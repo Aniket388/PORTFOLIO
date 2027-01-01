@@ -89,6 +89,8 @@ export const PROFILE = {
   linkedinDisplay: 'linkedin.com/in/aniket-jain-202a9527b',
   github: 'https://github.com/Aniket388',
   githubDisplay: 'github.com/Aniket388',
+  youtube: 'https://www.youtube.com/@Anitimetech',
+  youtubeDisplay: 'youtube.com/@Anitimetech',
   flowshareUrl: 'https://flowshare.netlify.app/',
   truthguardUrl: 'https://t.me/TruthGuard0bot',
   summary:
@@ -247,7 +249,7 @@ export const EDUCATION: EducationItem[] = [
   {
     degree: 'B.Tech — Computer Science & Engineering',
     score: 'CGPA: 7.6',
-    period: '2023 – Present',
+    period: '2023 – 2027',
     institution: 'Noida Institute of Engineering and Technology',
     location: 'Greater Noida',
   },
@@ -423,7 +425,7 @@ export const SCENES: SceneDefinition[] = [
     kicker: 'Academic Journey & Certifications',
     title: 'Education & Credentials',
     subtitle:
-      'Noida Institute of Engineering and Technology (B.Tech CSE, 2023–Present, CGPA 7.6) · Tirthankar Mahaveer Vidya Mandir (Class XII 89%, Class X 90%).',
+      'Noida Institute of Engineering and Technology (B.Tech CSE, 2023–2027, CGPA 7.6) · Tirthankar Mahaveer Vidya Mandir (Class XII 89%, Class X 90%).',
     highlights: [
       'Deep Learning for Developers — Infosys Springboard',
       'Introduction to Modern AI — Cisco Networking Academy',

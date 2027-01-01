@@ -255,8 +255,8 @@ export const PASSIONS: PassionItem[] = [
     group: 'mind',
     kicker: '05 · CREATOR & STORYTELLER',
     summary:
-      'Combining scripting, editing, pacing, and on-camera curiosity to share builds, visuals, and ideas with an audience online.',
-    focus: ['Scripting & editing', 'Visual hooks', 'Sharing builds'],
+      'I run Anitimetech, a channel of short videos that explain tech and AI in a simple way. I do the scripting, visuals and editing.',
+    focus: ['Scripting & editing', 'Visual hooks', 'Tech Shorts'],
   },
   {
     id: 'tech',
