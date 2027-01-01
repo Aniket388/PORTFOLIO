@@ -1,0 +1,462 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-mat-base: #30AD6C;
+  --color-mat-sun: #C8FBE0;
+  --color-mat-shadow: #177D49;
+  --color-leather: #7292F6;
+  --color-leather-deep: #4A6BE0;
+  --color-leather-light: #9AB4FF;
+  --color-paper: #FAFBF8;
+  --color-paper-warm: #F4F2EC;
+  --color-ink: #17202A;
+  --color-ink-muted: #5B6674;
+  --color-coral: #F27D76;
+  --color-sun-yellow: #F7D44C;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1E3A8A;
+    outline-offset: 2px;
+  }
+}
+
+/* Fast, silky-smooth pebbled blue leather texture (zero heavy feTurbulence filter!) */
+.passport-leather {
+  background-color: #6F8FF4;
+  background-image:
+    radial-gradient(ellipse 90% 65% at 22% 18%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 56%),
+    radial-gradient(ellipse 75% 70% at 88% 85%, rgba(44, 72, 186, 0.48) 0%, rgba(44, 72, 186, 0) 60%),
+    radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.22) 1px, transparent 1.5px),
+    radial-gradient(circle at 5px 5px, rgba(35, 58, 152, 0.14) 1.2px, transparent 1.8px);
+  background-size: 100% 100%, 100% 100%, 6px 6px, 6px 6px;
+}
+
+/* Crisp warm cotton passport paper with delicate fiber speckle */
+.passport-paper {
+  background-color: #FBFCF9;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(30, 41, 59, 0.03) 0.7px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+/* Dark speckled flap matching "THE WALL" card */
+.passport-dark-flap {
+  background-color: #2B2724;
+  background-image:
+    radial-gradient(ellipse 90% 70% at 28% 18%, rgba(255, 224, 190, 0.16) 0%, transparent 65%),
+    radial-gradient(circle at 2px 2px, rgba(255, 248, 238, 0.09) 0.8px, transparent 1.2px),
+    radial-gradient(circle at 5px 4px, rgba(0, 0, 0, 0.24) 0.9px, transparent 1.3px);
+  background-size: 100% 100%, 7px 7px, 9px 9px;
+}
+
+/* Glossy holographic sheen for the die-cut "ANIKET" sticker */
+.holo-sticker {
+  background:
+    linear-gradient(125deg, #F6F8FF 0%, #FFE4EC 28%, #E1F4FF 56%, #F4FFE8 80%, #FFFFFF 100%);
+  box-shadow:
+    0 12px 26px rgba(15, 36, 26, 0.24),
+    0 2px 5px rgba(15, 36, 26, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Metallic gold seal sticker */
+.gold-seal {
+  background:
+    radial-gradient(circle at 32% 28%, #FFF3B0 0%, #F4C430 42%, #C99112 88%, #8F6307 100%);
+  box-shadow:
+    0 6px 16px rgba(130, 88, 6, 0.30),
+    inset 0 1px 2px rgba(255, 250, 215, 0.9);
+}
+
+/* Security guilloche wave subtle background on identity page */
+.passport-guilloche {
+  background-image:
+    repeating-radial-gradient(circle at 50% 110%, rgba(114, 146, 246, 0.09) 0, rgba(114, 146, 246, 0.09) 1px, transparent 1px, transparent 12px);
+}
+
+/* True physical 3D double-sided book page-turn system */
+.book-stage-3d {
+  perspective: 1650px;
+  perspective-origin: 50% 48%;
+}
+
+.flip-leaf-pivot {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.flip-leaf-pivot-next {
+  left: 50%;
+  transform-origin: left center;
+  animation: physLeafNext 680ms cubic-bezier(0.38, 0.08, 0.22, 1) forwards;
+}
+
+.flip-leaf-pivot-prev {
+  left: 0;
+  transform-origin: right center;
+  animation: physLeafPrev 680ms cubic-bezier(0.38, 0.08, 0.22, 1) forwards;
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-color: #fbfcf9;
+}
+
+.flip-face-front {
+  transform: rotateY(0deg) translateZ(0.8px);
+}
+
+.flip-face-back {
+  transform: rotateY(180deg) translateZ(0.8px);
+}
+
+/* Pure rotateY keeps the turning leaf hinge strictly locked to the center spine (zero sideways slide) */
+@keyframes physLeafNext {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(-180deg);
+  }
+}
+
+/* Mirror turn: leaf rotates smoothly from flat left (0deg) over the spine (+90deg) to flat right (+180deg) */
+@keyframes physLeafPrev {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(180deg);
+  }
+}
+
+/* Front cover open/close swing + centering shift so the closed cover never jumps */
+@keyframes coverStageOpen {
+  0% {
+    transform: translateX(-25%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes coverStageClose {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-25%);
+  }
+}
+
+.cover-stage-open {
+  animation: coverStageOpen 740ms cubic-bezier(0.38, 0.06, 0.22, 1) forwards;
+}
+
+.cover-stage-close {
+  animation: coverStageClose 740ms cubic-bezier(0.38, 0.06, 0.22, 1) forwards;
+}
+
+.cover-leaf-open {
+  left: 50%;
+  transform-origin: left center;
+  animation: physLeafNext 740ms cubic-bezier(0.38, 0.06, 0.22, 1) forwards;
+}
+
+.cover-leaf-close {
+  left: 50%;
+  transform-origin: left center;
+  animation: physCoverClose 740ms cubic-bezier(0.38, 0.06, 0.22, 1) forwards;
+}
+
+@keyframes physCoverClose {
+  0% {
+    transform: rotateY(-180deg);
+  }
+  100% {
+    transform: rotateY(0deg);
+  }
+}
+
+/* Realistic dynamic light & shade on turning paper faces (no opacity fade on paper!) */
+@keyframes leafShadeOut {
+  0% {
+    opacity: 0;
+  }
+  38% {
+    opacity: 0.48;
+  }
+  55% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes leafShadeIn {
+  0% {
+    opacity: 0.72;
+  }
+  45% {
+    opacity: 0.62;
+  }
+  65% {
+    opacity: 0.32;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes leafSpecCrestNext {
+  0% {
+    opacity: 0;
+    transform: translateX(0%);
+  }
+  45% {
+    opacity: 0.42;
+    transform: translateX(-20%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-60%);
+  }
+}
+
+@keyframes leafSpecCrestPrev {
+  0% {
+    opacity: 0;
+    transform: translateX(0%);
+  }
+  45% {
+    opacity: 0.42;
+    transform: translateX(20%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(60%);
+  }
+}
+
+.leaf-shade-out {
+  animation: leafShadeOut 680ms cubic-bezier(0.38, 0.08, 0.22, 1) forwards;
+}
+
+.leaf-shade-in {
+  animation: leafShadeIn 680ms cubic-bezier(0.38, 0.08, 0.22, 1) forwards;
+}
+
+/* Cast shadows falling onto the stationary pages underneath the turning leaf */
+@keyframes castUnderNextRight {
+  0% {
+    opacity: 0.58;
+    transform: scaleX(0.35);
+  }
+  42% {
+    opacity: 0.48;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+}
+
+@keyframes castUnderNextLeft {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.12);
+  }
+  48% {
+    opacity: 0.14;
+    transform: scaleX(0.42);
+  }
+  78% {
+    opacity: 0.44;
+    transform: scaleX(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0.25);
+  }
+}
+
+@keyframes castUnderPrevLeft {
+  0% {
+    opacity: 0.58;
+    transform: scaleX(0.35);
+  }
+  42% {
+    opacity: 0.48;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+}
+
+@keyframes castUnderPrevRight {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.12);
+  }
+  48% {
+    opacity: 0.14;
+    transform: scaleX(0.42);
+  }
+  78% {
+    opacity: 0.44;
+    transform: scaleX(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0.25);
+  }
+}
+
+.cast-under-next-right {
+  transform-origin: left center;
+  background: linear-gradient(to right, rgba(12, 22, 38, 0.42) 0%, rgba(12, 22, 38, 0.14) 52%, transparent 100%);
+  animation: castUnderNextRight 680ms cubic-bezier(0.38, 0.08, 0.22, 1) forwards;
+}
+
+.cast-under-next-left {
+  transform-origin: right center;
+  background: linear-gradient(to left, rgba(12, 22, 38, 0.36) 0%, rgba(12, 22, 38, 0.12) 55%, transparent 100%);
+  animation: castUnderNextLeft 680ms cubic-bezier(0.38, 0.08, 0.22, 1) forwards;
+}
+
+.cast-under-prev-left {
+  transform-origin: right center;
+  background: linear-gradient(to left, rgba(12, 22, 38, 0.42) 0%, rgba(12, 22, 38, 0.14) 52%, transparent 100%);
+  animation: castUnderPrevLeft 680ms cubic-bezier(0.38, 0.08, 0.22, 1) forwards;
+}
+
+.cast-under-prev-right {
+  transform-origin: left center;
+  background: linear-gradient(to right, rgba(12, 22, 38, 0.36) 0%, rgba(12, 22, 38, 0.12) 55%, transparent 100%);
+  animation: castUnderPrevRight 680ms cubic-bezier(0.38, 0.08, 0.22, 1) forwards;
+}
+
+/* Crisp opaque paper curl on single-column mobile viewports */
+@keyframes mobileCardNext {
+  0% {
+    transform: perspective(1200px) translateX(18px) rotateY(-14deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: perspective(1200px) translateX(0) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes mobileCardPrev {
+  0% {
+    transform: perspective(1200px) translateX(-18px) rotateY(14deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: perspective(1200px) translateX(0) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+.mobile-turn-next {
+  animation: mobileCardNext 360ms cubic-bezier(0.24, 0.9, 0.32, 1) both;
+}
+
+.mobile-turn-prev {
+  animation: mobileCardPrev 360ms cubic-bezier(0.24, 0.9, 0.32, 1) both;
+}
+
+.leaf-edge-highlight-next {
+  background: linear-gradient(to right, transparent 0%, rgba(255, 255, 255, 0.45) 65%, rgba(15, 23, 42, 0.12) 100%);
+  animation: leafSpecCrestNext 680ms ease-out forwards;
+}
+
+.leaf-edge-highlight-prev {
+  background: linear-gradient(to left, transparent 0%, rgba(255, 255, 255, 0.45) 65%, rgba(15, 23, 42, 0.12) 100%);
+  animation: leafSpecCrestPrev 680ms ease-out forwards;
+}
+
+/* Lightweight analog film speckle grain across the cutting mat */
+.mat-grain {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.08) 0.7px, transparent 1px),
+    radial-gradient(circle at 4px 3px, rgba(0, 40, 20, 0.06) 0.8px, transparent 1.1px);
+  background-size: 6px 6px, 9px 9px;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(94, 126, 224, 0.38);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-sheet {
+    position: static !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
