@@ -4,7 +4,7 @@ My portfolio is a small book you can flip through. It covers who I am, where I h
 
 **Open it here: https://aniket388.github.io/PORTFOLIO/**
 
-![The portfolio open on the Bio page](public/assets/preview.jpg)
+![Turning the pages of the portfolio book](docs/demo.gif)
 
 ## What is inside
 
